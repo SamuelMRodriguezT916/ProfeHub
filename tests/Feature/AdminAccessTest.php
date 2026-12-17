@@ -38,6 +38,7 @@ class AdminAccessTest extends TestCase
             ->assertOk()
             ->assertViewIs('admin.dashboard')
             ->assertSeeText('Administradora ProfeHub')
+            ->assertSeeText('Panel Admin')
             ->assertSee('action="'.route('logout').'"', false);
     }
 }

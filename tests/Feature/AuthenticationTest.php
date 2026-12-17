@@ -14,7 +14,11 @@ class AuthenticationTest extends TestCase
     {
         $this->get('/login')
             ->assertOk()
-            ->assertViewIs('auth.login');
+            ->assertViewIs('auth.login')
+            ->assertSeeText('ProfeHub')
+            ->assertSeeText('Profesores')
+            ->assertSeeText('Iniciar sesión')
+            ->assertSee('href="/"', false);
     }
 
     public function test_successful_login_regenerates_the_session_and_redirects_to_admin(): void

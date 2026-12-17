@@ -1,11 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\ProfesorController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfesorPublicController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [ProfesorPublicController::class, 'index'])->name('home');
+Route::get('/profesores', [ProfesorPublicController::class, 'index'])->name('profesores.index');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
@@ -18,9 +19,12 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 Route::middleware(['auth', 'admin'])
     ->prefix('admin')
-    ->name('admin.')
     ->group(function () {
         Route::get('/', function () {
             return view('admin.dashboard');
-        })->name('dashboard');
+        })->name('admin.dashboard');
+
+        Route::resource('profesores', ProfesorController::class)
+            ->names('admin.profesores')
+            ->parameters(['profesores' => 'profesor']);
     });
