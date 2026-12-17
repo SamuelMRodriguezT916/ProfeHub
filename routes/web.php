@@ -2,11 +2,11 @@
 
 use App\Http\Controllers\Admin\ProfesorController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfesorPublicController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', [ProfesorPublicController::class, 'index'])->name('home');
+Route::get('/profesores', [ProfesorPublicController::class, 'index'])->name('profesores.index');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
