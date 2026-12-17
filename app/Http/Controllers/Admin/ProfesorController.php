@@ -3,12 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreProfesorRequest;
+use App\Http\Requests\UpdateProfesorRequest;
 use App\Models\Profesor;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ProfesorController extends Controller
@@ -40,11 +41,9 @@ class ProfesorController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StoreProfesorRequest $request): RedirectResponse
     {
-        $validated = $request->validate($this->rules());
-
-        Profesor::create($validated);
+        Profesor::create($request->validated());
 
         return Redirect::route('admin.profesores.index')
             ->with('status', 'Profesor creado correctamente.');
@@ -60,11 +59,9 @@ class ProfesorController extends Controller
         return Redirect::route('admin.profesores.edit', $profesor);
     }
 
-    public function update(Request $request, Profesor $profesor): RedirectResponse
+    public function update(UpdateProfesorRequest $request, Profesor $profesor): RedirectResponse
     {
-        $validated = $request->validate($this->rules($profesor));
-
-        $profesor->update($validated);
+        $profesor->update($request->validated());
 
         return Redirect::route('admin.profesores.index')
             ->with('status', 'Profesor actualizado correctamente.');
@@ -76,23 +73,5 @@ class ProfesorController extends Controller
 
         return Redirect::route('admin.profesores.index')
             ->with('status', 'Profesor desactivado correctamente.');
-    }
-
-    private function rules(?Profesor $profesor = null): array
-    {
-        return [
-            'nombre' => ['required', 'string', 'max:100'],
-            'apellido' => ['required', 'string', 'max:100'],
-            'correo' => [
-                'nullable',
-                'email',
-                'max:150',
-                Rule::unique('profesores', 'correo')->ignore($profesor?->getKey()),
-            ],
-            'departamento' => ['nullable', 'string', 'max:120'],
-            'titulo_academico' => ['nullable', 'string', 'max:120'],
-            'oficina' => ['nullable', 'string', 'max:60'],
-            'activo' => ['sometimes', 'boolean'],
-        ];
     }
 }
