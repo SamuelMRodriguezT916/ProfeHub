@@ -36,6 +36,7 @@ Aplicación monolítica construida con **Laravel MVC**: controladores y Form Req
    ```
 
    La configuración de `.env.example` guarda la base en `database/database.sqlite`.
+   El catálogo de demostración incluye 20 profesores (18 activos), 13 materias y 26 grupos; puedes volver a ejecutar `php artisan db:seed` sin duplicar esos registros.
 
 4. Instala y compila los recursos de interfaz. Para desarrollo, deja Vite ejecutándose:
 
