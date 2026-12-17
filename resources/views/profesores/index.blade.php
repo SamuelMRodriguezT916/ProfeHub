@@ -79,9 +79,9 @@
                             <span class="text-sm text-slate-600">
                                 {{ $profesor->grupos_count }} grupos asignados
                             </span>
-                            <button class="rounded-lg border border-blue-800 px-3 py-2 text-sm font-semibold text-blue-800 hover:bg-blue-50" type="button" disabled>
+                            <a class="rounded-lg border border-blue-800 px-3 py-2 text-sm font-semibold text-blue-800 hover:bg-blue-50" href="{{ route('profesores.show', $profesor) }}">
                                 Ver perfil
-                            </button>
+                            </a>
                         </div>
                     </article>
                 @endforeach
