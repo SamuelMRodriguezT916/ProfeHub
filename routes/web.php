@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ProfesorPublicController::class, 'index'])->name('home');
 Route::get('/profesores', [ProfesorPublicController::class, 'index'])->name('profesores.index');
+Route::get('/profesores/{profesor}', [ProfesorPublicController::class, 'show'])->name('profesores.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');

@@ -10,6 +10,22 @@ use Illuminate\View\View;
 
 class ProfesorPublicController extends Controller
 {
+    public function show(Profesor $profesor): View
+    {
+        abort_unless($profesor->activo, 404);
+
+        $profesor->load([
+            'grupos' => fn ($query) => $query->where('activo', true)->with('materia'),
+        ]);
+        $materias = $profesor->grupos
+            ->pluck('materia')
+            ->filter()
+            ->unique('id')
+            ->values();
+
+        return view('profesores.show', compact('profesor', 'materias'));
+    }
+
     public function index(Request $request): View
     {
         $query = trim((string) $request->query('q', ''));
